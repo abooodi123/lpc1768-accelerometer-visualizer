@@ -1,6 +1,8 @@
 # LPC1768 Accelerometer Visualizer
 
-A live 3D view of an ADXL345 accelerometer. Tilt the sensor and a cone on the screen tilts with it, next to the reading of each axis in g.
+Tilt the sensor and a cone on the screen tilts with it. An LPC1768 microcontroller reads an ADXL345 accelerometer with a driver written from the registers up, and a Python viewer draws the result live in 3D.
+
+**Built with:** C, C++, Mbed OS, Python (PyQt5, pyqtgraph), NXP LPC1768, ADXL345
 
 ![The cone following a moving tilt](docs/viewer.gif)
 
@@ -8,8 +10,9 @@ A live 3D view of an ADXL345 accelerometer. Tilt the sensor and a cone on the sc
 
 ## How it works
 
-```
-ADXL345  --SPI-->  LPC1768  --USB serial-->  Python viewer
+```mermaid
+flowchart LR
+    A[ADXL345<br>accelerometer] -- SPI, 1.92 MHz --> L[LPC1768<br>about 100 samples a second] -- USB serial --> P[Python viewer]
 ```
 
 - **Sensor driver** ([`firmware/adxl345.c`](firmware/adxl345.c)) sets up the SSP1 peripheral and talks to the ADXL345 directly through the LPC1768 registers, in SPI mode 3 at 1.92 MHz. All three axes are read in one transfer, so they belong to the same sample.
@@ -68,3 +71,7 @@ To test the packet reader and the tilt calculation without a board:
 ```sh
 python tests/test_viewer.py
 ```
+
+## Related
+
+[lpc1768-bare-metal](https://github.com/abooodi123/lpc1768-bare-metal) runs a version of this sensor driver without an operating system, next to seven other peripheral examples.
