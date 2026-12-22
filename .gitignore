@@ -1,0 +1,5 @@
+BUILD/
+build/
+cmake_build/
+__pycache__/
+*.bin
